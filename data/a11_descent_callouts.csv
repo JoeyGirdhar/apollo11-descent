@@ -1,0 +1,29 @@
+met,altitude_ft,descent_rate_fps,forward_fps,source,note
+102:33:05,,,5565,SP-4029 Table (Apollo 11 lunar orbit phase),powered descent initiation; space-fixed velocity
+102:38:30,33500,,,ALSJ annotation,1202 alarm
+102:39:50,21000,,,ALSJ annotation,
+102:40:47,16000,,,ALSJ annotation,
+102:40:55,13500,,,ALSJ annotation,
+102:41:51,5000,100,,ALSJ 102:41:51 Armstrong,"5000, 100 feet per second is good"
+102:42:24,2000,50,,ALSJ 102:42:24 Armstrong,"2000 at 50"
+102:43:01,750,23,,ALSJ 102:43:01 Aldrin,
+102:43:07,700,21,,ALSJ 102:43:07 Aldrin,
+102:43:16,540,15,,ALSJ 102:43:16 Aldrin,
+102:43:26,400,9,58,ALSJ 102:43:26 Aldrin,
+102:43:33,350,4,,ALSJ 102:43:33 Aldrin,
+102:43:35,330,3.5,,ALSJ 102:43:35 Aldrin,
+102:43:46,300,3.5,47,ALSJ 102:43:46 Aldrin,
+102:43:52,270,1.5,,ALSJ 102:43:52 Aldrin,
+102:44:07,250,2.5,19,ALSJ 102:44:07 Aldrin,
+102:44:16,220,3.5,13,ALSJ 102:44:16 Aldrin,
+102:44:23,,,11,ALSJ 102:44:23 Aldrin,
+102:44:24,200,4.5,,ALSJ 102:44:24 Aldrin,
+102:44:31,160,6.5,,ALSJ 102:44:31 Aldrin,
+102:44:40,120,,,ALSJ 102:44:40 Aldrin,
+102:44:45,100,3.5,9,ALSJ 102:44:45 Aldrin,5 percent fuel; quantity light
+102:44:54,75,0.5,6,ALSJ 102:44:54 Aldrin,
+102:45:08,60,2.5,2,ALSJ 102:45:08 Aldrin,
+102:45:17,40,2.5,,ALSJ 102:45:17 Aldrin,picking up some dust
+102:45:21,30,2.5,,ALSJ 102:45:21 Aldrin,
+102:45:25,20,0.5,4,ALSJ 102:45:25 Aldrin,
+102:45:44,0,,,ALSJ 102:45:44 Aldrin,engine stop
