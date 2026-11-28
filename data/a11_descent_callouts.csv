@@ -1,5 +1,5 @@
 met,altitude_ft,descent_rate_fps,forward_fps,source,note
-102:33:05,,,5565,SP-4029 Table (Apollo 11 lunar orbit phase),powered descent initiation; space-fixed velocity
+102:33:05,38890,,5565,SP-4029 Table (Apollo 11 lunar orbit phase),"powered descent initiation at 6.4 nmi, 5,564.9 ft/s space-fixed"
 102:38:30,33500,,,ALSJ annotation,1202 alarm
 102:39:50,21000,,,ALSJ annotation,
 102:40:47,16000,,,ALSJ annotation,
