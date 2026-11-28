@@ -1,0 +1,10 @@
+[project]
+name = "apollo11-descent"
+version = "0.1.0"
+description = "Apollo 11's powered descent to the Moon, simulated on Elodin and checked against the recorded callouts"
+requires-python = ">=3.13"
+dependencies = ["elodin==0.21.0", "numpy", "matplotlib", "scipy"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
