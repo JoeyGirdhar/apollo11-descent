@@ -20,7 +20,7 @@ recorded callouts (scripts/calibrate.py).
 
 P63 (braking) aims at high gate, P64 (approach) at low gate, and P66 holds a
 descent rate while nulling forward speed. The descent engine runs at its
-fixed full-thrust point until guidance asks for less than 60 %, then
+fixed full-thrust point in P63 until guidance asks for less than 60 %, then
 throttles between 10 % and 60 %, as on the real DPS.
 """
 
@@ -92,7 +92,11 @@ def step(state, ms: Mission):
     # Thrust acceleration = commanded kinematic acceleration + gravity.
     tx, tz = ax, az + g_eff
     want = m * jnp.sqrt(tx * tx + tz * tz)
-    thrust = jnp.where(want > 0.6 * DPS_RATED_N, DPS_FTP_N, jnp.clip(want, 0.1 * DPS_RATED_N, 0.6 * DPS_RATED_N))
+    # The fixed full-thrust point is a braking-phase setting. After throttle
+    # down the engine stays in its 10-60 % band, so P64/P66 saturate at 60 %
+    # instead of jumping back up to full thrust.
+    band = jnp.clip(want, 0.1 * DPS_RATED_N, 0.6 * DPS_RATED_N)
+    thrust = jnp.where((phase < 0.5) & (want > 0.6 * DPS_RATED_N), DPS_FTP_N, band)
     ux, uz = tx / jnp.maximum(jnp.sqrt(tx * tx + tz * tz), 1e-6), tz / jnp.maximum(jnp.sqrt(tx * tx + tz * tz), 1e-6)
     uz = jnp.maximum(uz, 0.02)  # never point the engine below the horizon
 
