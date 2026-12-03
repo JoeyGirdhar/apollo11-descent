@@ -40,6 +40,7 @@ FT = 0.3048
 DPS_RATED_N = 46_700.0  # 10,500 lbf
 DPS_FTP_N = 43_900.0  # fixed full-thrust point, about 9,870 lbf
 DPS_ISP_S = 305.0
+PDI_TRIM_S = 26.0  # 10 % throttle at ignition before throttle-up
 
 
 @dataclass(frozen=True)
@@ -95,8 +96,15 @@ def step(state, ms: Mission):
     # The fixed full-thrust point is a braking-phase setting. After throttle
     # down the engine stays in its 10-60 % band, so P64/P66 saturate at 60 %
     # instead of jumping back up to full thrust.
+    # Throttle-down is one-way: once the engine leaves the full-thrust point
+    # (last step's thrust below it) it never goes back, as on Apollo 11
+    # (throttle down at 102:39:30).
+    # PDI opens at 10 % for 26 s while the engine gimbal trims, then goes to
+    # full thrust and stays there until guidance asks for less than 60 %.
     band = jnp.clip(want, 0.1 * DPS_RATED_N, 0.6 * DPS_RATED_N)
-    thrust = jnp.where((phase < 0.5) & (want > 0.6 * DPS_RATED_N), DPS_FTP_N, band)
+    still_full = state[7] >= DPS_FTP_N - 1.0
+    full = (phase < 0.5) & ((t < PDI_TRIM_S + 1.0) | (still_full & (want > 0.6 * DPS_RATED_N)))
+    thrust = jnp.where(t < PDI_TRIM_S, 0.1 * DPS_RATED_N, jnp.where(full, DPS_FTP_N, band))
     ux, uz = tx / jnp.maximum(jnp.sqrt(tx * tx + tz * tz), 1e-6), tz / jnp.maximum(jnp.sqrt(tx * tx + tz * tz), 1e-6)
     uz = jnp.maximum(uz, 0.02)  # never point the engine below the horizon
 
